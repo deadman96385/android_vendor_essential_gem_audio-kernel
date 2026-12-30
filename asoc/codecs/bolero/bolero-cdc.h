@@ -16,7 +16,7 @@
 #include <sound/soc.h>
 #include <linux/regmap.h>
 
-enum {
+enum macro {
 	START_MACRO,
 	TX_MACRO = START_MACRO,
 	RX_MACRO,
@@ -65,11 +65,11 @@ struct macro_ops {
 };
 
 #if IS_ENABLED(CONFIG_SND_SOC_BOLERO)
-int bolero_register_macro(struct device *dev, u16 macro_id,
+int bolero_register_macro(struct device *dev, enum macro macro_id,
 			  struct macro_ops *ops);
-void bolero_unregister_macro(struct device *dev, u16 macro_id);
-struct device *bolero_get_device_ptr(struct device *dev, u16 macro_id);
-int bolero_request_clock(struct device *dev, u16 macro_id,
+void bolero_unregister_macro(struct device *dev, enum macro macro_id);
+struct device *bolero_get_device_ptr(struct device *dev, enum macro macro_id);
+int bolero_request_clock(struct device *dev, enum macro macro_id,
 			 enum mclk_mux mclk_mux_id,
 			 bool enable);
 int bolero_info_create_codec_entry(
@@ -80,23 +80,23 @@ void bolero_clear_amic_tx_hold(struct device *dev, u16 adc_n);
 void bolero_wsa_pa_on(struct device *dev);
 #else
 static inline int bolero_register_macro(struct device *dev,
-					u16 macro_id,
+					enum macro macro_id,
 					struct macro_ops *ops)
 {
 	return 0;
 }
 
-static inline void bolero_unregister_macro(struct device *dev, u16 macro_id)
+static inline void bolero_unregister_macro(struct device *dev, enum macro macro_id)
 {
 }
 
 static inline struct device *bolero_get_device_ptr(struct device *dev,
-						   u16 macro_id)
+						   enum macro macro_id)
 {
 	return NULL;
 }
 
-static inline int bolero_request_clock(struct device *dev, u16 macro_id,
+static inline int bolero_request_clock(struct device *dev, enum macro macro_id,
 				       enum mclk_mux mclk_mux_id,
 				       bool enable)
 {

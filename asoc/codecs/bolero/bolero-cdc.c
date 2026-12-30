@@ -258,7 +258,7 @@ EXPORT_SYMBOL(bolero_clear_amic_tx_hold);
  *
  * Returns dev ptr on success or NULL on error.
  */
-struct device *bolero_get_device_ptr(struct device *dev, u16 macro_id)
+struct device *bolero_get_device_ptr(struct device *dev, enum macro macro_id)
 {
 	struct bolero_priv *priv;
 
@@ -319,7 +319,7 @@ static int bolero_copy_dais_from_macro(struct bolero_priv *priv)
  *
  * Returns 0 on success or -EINVAL on error.
  */
-int bolero_register_macro(struct device *dev, u16 macro_id,
+int bolero_register_macro(struct device *dev, enum macro macro_id,
 			  struct macro_ops *ops)
 {
 	struct bolero_priv *priv;
@@ -387,7 +387,7 @@ EXPORT_SYMBOL(bolero_register_macro);
  * @macro_id: ID of macro calling this API.
  *
  */
-void bolero_unregister_macro(struct device *dev, u16 macro_id)
+void bolero_unregister_macro(struct device *dev, enum macro macro_id)
 {
 	struct bolero_priv *priv;
 
@@ -434,7 +434,7 @@ EXPORT_SYMBOL(bolero_unregister_macro);
  *
  * Returns 0 on success or -EINVAL on error.
  */
-int bolero_request_clock(struct device *dev, u16 macro_id,
+int bolero_request_clock(struct device *dev, enum macro macro_id,
 			 enum mclk_mux mclk_mux_id,
 			 bool enable)
 {
