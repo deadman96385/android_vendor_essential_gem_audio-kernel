@@ -428,7 +428,7 @@ static const struct snd_event_ops lpi_pinctrl_ssr_ops = {
 	.disable = lpi_pinctrl_ssr_disable,
 };
 
-#ifdef CONFIG_DEBUG_FS
+#if defined(CONFIG_DEBUG_FS) && defined(DEBUG) /* GEM omits GPIO register dumps. */
 #include <linux/seq_file.h>
 
 static unsigned int lpi_regval_to_drive(u32 val)
