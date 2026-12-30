@@ -546,7 +546,7 @@ static const struct reg_sequence wsa881x_pre_pmu_pa[] = {
 };
 
 static const struct reg_sequence wsa881x_pre_pmu_pa_2_0[] = {
-	{WSA881X_SPKR_DRV_GAIN, 0x41, 0},
+	{WSA881X_SPKR_DRV_GAIN, 0x21, 0},
 	{WSA881X_SPKR_MISC_CTL1, 0x87, 0},
 };
 
